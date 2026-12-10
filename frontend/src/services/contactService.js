@@ -34,6 +34,9 @@ export async function submitContactForm(form) {
       phone: form.phone.trim(),
       email: form.email.trim(),
       serviceRequired: form.serviceRequired.trim(),
+      businessCategory: form.businessCategory || '',
+      selectedFeatures: Array.isArray(form.selectedFeatures) ? form.selectedFeatures : [],
+      projectStatus: form.projectStatus || '',
       message: (form.message || '').trim(),
     }),
   });

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AboutSection } from '../components/AboutSection';
+import { DeliverablesAndFaqSection } from '../components/DeliverablesAndFaqSection';
 import { FinalCtaSection } from '../components/FinalCtaSection';
 import { HeroSection } from '../components/HeroSection';
 import { HowItWorksSection } from '../components/HowItWorksSection';
@@ -43,6 +44,7 @@ export function HomePage({ businessInfo }) {
       <ServicesSection businessInfo={businessInfo} />
       <IndianOrnamentDivider accent="#F3C454" />
       <HowItWorksSection businessInfo={businessInfo} />
+      <DeliverablesAndFaqSection />
       <FinalCtaSection />
     </>
   );

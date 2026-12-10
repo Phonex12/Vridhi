@@ -2,7 +2,18 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[+\d][\d\s()-]{6,18}$/;
 
 export function validateContact(req, res, next) {
-  const { name, businessName, restaurantName, phone, email, serviceRequired, message } = req.body || {};
+  const {
+    name,
+    businessName,
+    restaurantName,
+    phone,
+    email,
+    serviceRequired,
+    businessCategory,
+    selectedFeatures,
+    projectStatus,
+    message,
+  } = req.body || {};
   const resolvedBusinessName = businessName ?? restaurantName;
 
   const errors = {};
@@ -41,12 +52,19 @@ export function validateContact(req, res, next) {
     });
   }
 
+  const sanitizedFeatures = Array.isArray(selectedFeatures)
+    ? selectedFeatures.filter((item) => typeof item === 'string' && item.trim()).map((item) => item.trim()).slice(0, 10)
+    : [];
+
   req.sanitizedContact = {
     name: name.trim(),
     businessName: resolvedBusinessName.trim(),
     phone: phone.trim(),
     email: email.trim().toLowerCase(),
     serviceRequired: serviceRequired.trim(),
+    businessCategory: typeof businessCategory === 'string' ? businessCategory.trim() : '',
+    selectedFeatures: sanitizedFeatures,
+    projectStatus: typeof projectStatus === 'string' ? projectStatus.trim() : '',
     message: (message || '').trim(),
   };
 

@@ -1,11 +1,47 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap, prefersReducedMotion } from '../animations/gsapSetup';
 import { useComicParallax } from '../animations/useComicParallax';
 import { RangoliMotif } from './RangoliMotif';
 
+const LAPTOP_THEMES = {
+  traditional: {
+    label: 'Traditional',
+    screenBg: 'linear-gradient(155deg, #FFFDF7 0%, #FBF3E1 62%, #FDEBB6 100%)',
+    accent: '#C94B2B',
+    secondaryBg: '#FDEBB6',
+    archBg: '#FDF0C4',
+    awning: '#E1765F',
+    door: '#9EC09C',
+    eyebrow: '#9E2D18',
+  },
+  minimal: {
+    label: 'Minimal',
+    screenBg: 'linear-gradient(155deg, #FFFFFF 0%, #F6F5F0 100%)',
+    accent: '#24211D',
+    secondaryBg: '#ECEAE2',
+    archBg: '#F6F5F0',
+    awning: '#5B2C16',
+    door: '#B8C4B8',
+    eyebrow: '#575046',
+  },
+  vibrant: {
+    label: 'Vibrant',
+    screenBg: 'linear-gradient(155deg, #FFFDF7 0%, #D5ECEE 58%, #FCE4D4 100%)',
+    accent: '#4E8C88',
+    secondaryBg: '#D5ECEE',
+    archBg: '#FCE8EC',
+    awning: '#4E8C88',
+    door: '#F5D35C',
+    eyebrow: '#4E8C88',
+  },
+};
+
 export function HeroSection({ businessInfo }) {
   const heroRef = useRef(null);
+  const screenRef = useRef(null);
+  const [laptopThemeKey, setLaptopThemeKey] = useState('traditional');
+  const activeLaptopTheme = LAPTOP_THEMES[laptopThemeKey];
 
   useComicParallax(heroRef, {
     layerSelectors: [{ selector: '.hero-visual-stage', strengthX: 10, strengthY: 8 }],
@@ -34,19 +70,30 @@ export function HeroSection({ businessInfo }) {
           '-=0.38'
         );
 
-      const buildTl = gsap.timeline({ repeat: -1, repeatDelay: 2.6 });
+      const buildTl = gsap.timeline({ repeat: -1, repeatDelay: 2.8 });
       buildTl
         .set('.wb-piece', { opacity: 0, y: 12 })
         .to('.wb-nav', { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' })
         .to('.wb-hero-copy', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.2')
         .to('.wb-hero-arch', { opacity: 1, y: 0, duration: 0.55, ease: 'back.out(1.25)' }, '-=0.32')
         .to('.wb-strip', { opacity: 1, y: 0, duration: 0.48, stagger: 0.14, ease: 'power3.out' }, '-=0.2')
-        .to({}, { duration: 2.8 })
+        .to({}, { duration: 3.0 })
         .to('.wb-piece', { opacity: 0, duration: 0.45, ease: 'power1.in' });
     }, heroRef);
 
     return () => ctx.revert();
   }, []);
+
+  const handleThemeSwitch = (key) => {
+    setLaptopThemeKey(key);
+    if (!prefersReducedMotion() && screenRef.current) {
+      gsap.fromTo(
+        screenRef.current,
+        { opacity: 0.72, scale: 0.985 },
+        { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }
+      );
+    }
+  };
 
   const scrollToServices = () => {
     document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
@@ -121,7 +168,7 @@ export function HeroSection({ businessInfo }) {
             </div>
           </div>
 
-          {/* RIGHT SIDE: Hand-Drawn Laptop Building a Universal Small Business Website */}
+          {/* RIGHT SIDE: Laptop with Interactive Style / Theme Switcher */}
           <div
             className="hero-visual-stage"
             style={{ position: 'relative', maxWidth: '470px', width: '100%', margin: '0 auto', padding: '0.5rem 0 0.75rem' }}
@@ -130,15 +177,57 @@ export function HeroSection({ businessInfo }) {
               <RangoliMotif
                 variant="mandala"
                 size={185}
-                primaryColor="#E1765F"
-                secondaryColor="#5EA2A8"
+                primaryColor="#C94B2B"
+                secondaryColor="#4E8C88"
                 accentColor="#F3C454"
+                inkColor="#1E0F07"
                 drawOnScroll={false}
                 rotateSpeed={58}
               />
             </div>
 
             <div className="hero-laptop-shell" style={{ position: 'relative', zIndex: 2 }}>
+              {/* Style Switcher Bar */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.4rem',
+                  marginBottom: '0.45rem',
+                  padding: '0 0.2rem',
+                }}
+              >
+                <span className="font-label-comic" style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--ink)' }}>
+                  Preview Style:
+                </span>
+                <div style={{ display: 'flex', gap: '0.35rem' }}>
+                  {Object.entries(LAPTOP_THEMES).map(([key, cfg]) => {
+                    const active = key === laptopThemeKey;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => handleThemeSwitch(key)}
+                        className="font-label-comic"
+                        style={{
+                          padding: '0.2rem 0.58rem',
+                          borderRadius: '9999px',
+                          border: '1.6px solid var(--ink)',
+                          background: active ? 'var(--ink)' : 'rgba(255, 249, 235, 0.85)',
+                          color: active ? 'var(--paper)' : 'var(--ink)',
+                          fontSize: '0.66rem',
+                          fontWeight: 800,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {cfg.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div
                 style={{
                   background: '#1E1B18',
@@ -152,10 +241,11 @@ export function HeroSection({ businessInfo }) {
                   <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#8E8579' }} />
                 </div>
 
-                {/* Live Universal Small Business Website Viewport */}
+                {/* Live Adaptive Small Business Website Viewport */}
                 <div
+                  ref={screenRef}
                   style={{
-                    background: 'linear-gradient(155deg, #FFFDF7 0%, #FBF3E1 62%, #EBF5ED 100%)',
+                    background: activeLaptopTheme.screenBg,
                     border: '2px solid #151311',
                     borderRadius: '10px',
                     padding: '0.75rem 0.85rem',
@@ -165,9 +255,9 @@ export function HeroSection({ businessInfo }) {
                     justifyContent: 'space-between',
                     gap: '0.6rem',
                     overflow: 'hidden',
+                    transition: 'background 0.35s ease',
                   }}
                 >
-                  {/* Top Navbar inside Laptop */}
                   <div
                     className="wb-piece wb-nav"
                     style={{
@@ -179,7 +269,7 @@ export function HeroSection({ businessInfo }) {
                     }}
                   >
                     <span className="font-display-comic" style={{ fontSize: '1.05rem', color: '#151311' }}>
-                      Your <span style={{ color: '#C45740' }}>Business</span>
+                      Your <span style={{ color: activeLaptopTheme.accent }}>Business</span>
                     </span>
                     <div
                       className="font-label-comic"
@@ -191,7 +281,6 @@ export function HeroSection({ businessInfo }) {
                     </div>
                   </div>
 
-                  {/* Editorial Split Inside Website */}
                   <div
                     style={{
                       display: 'grid',
@@ -208,7 +297,7 @@ export function HeroSection({ businessInfo }) {
                           fontWeight: 800,
                           letterSpacing: '0.09em',
                           textTransform: 'uppercase',
-                          color: '#5E805D',
+                          color: activeLaptopTheme.eyebrow,
                         }}
                       >
                         Shop · Storefront · Online
@@ -228,7 +317,7 @@ export function HeroSection({ businessInfo }) {
                           style={{
                             padding: '0.24rem 0.65rem',
                             borderRadius: '9999px',
-                            background: '#E1765F',
+                            background: activeLaptopTheme.accent,
                             color: '#FFFDF7',
                             border: '1.5px solid #151311',
                             fontSize: '0.62rem',
@@ -254,7 +343,6 @@ export function HeroSection({ businessInfo }) {
                       </div>
                     </div>
 
-                    {/* Hand-Drawn Indian Neighborhood Shopfront Arch Illustration */}
                     <div
                       className="wb-piece wb-hero-arch"
                       style={{
@@ -263,29 +351,27 @@ export function HeroSection({ businessInfo }) {
                         border: '2px solid #151311',
                         height: '116px',
                         boxShadow: '3px 3px 0 #F3C454, 5px 5px 0 #151311',
-                        background: '#FDF0C4',
+                        background: activeLaptopTheme.archBg,
                       }}
                     >
                       <svg viewBox="0 0 160 120" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <rect width="160" height="120" fill="#FDF0C4" />
+                        <rect width="160" height="120" fill={activeLaptopTheme.archBg} />
                         <circle cx="128" cy="24" r="14" fill="#F3C454" opacity="0.65" />
-                        {/* Scalloped Shop Awning */}
                         <path
                           d="M14 42 L146 42 L146 58 Q132 68 118 58 Q104 68 90 58 Q76 68 62 58 Q48 68 34 58 Q22 66 14 58 Z"
-                          fill="#E1765F"
+                          fill={activeLaptopTheme.awning}
                           stroke="#151311"
                           strokeWidth="2"
                         />
                         <rect x="22" y="60" width="116" height="54" fill="#FFFDF7" stroke="#151311" strokeWidth="2" />
-                        {/* Shop Door & Display Window */}
                         <rect x="32" y="72" width="44" height="28" rx="4" fill="#D5ECEE" stroke="#151311" strokeWidth="1.8" />
-                        <path d="M92 114 L92 78 Q108 66 124 78 L124 114 Z" fill="#9EC09C" stroke="#151311" strokeWidth="1.8" />
+                        <path d="M92 114 L92 78 Q108 66 124 78 L124 114 Z" fill={activeLaptopTheme.door} stroke="#151311" strokeWidth="1.8" />
                         <circle cx="117" cy="96" r="2" fill="#151311" />
                       </svg>
                     </div>
                   </div>
 
-                  {/* Lower Publicity Info Strip (Standard Small Business Website Info) */}
+                  {/* Lower Publicity Info Strip */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.55rem' }}>
                     <div
                       className="wb-piece wb-strip"
@@ -307,7 +393,7 @@ export function HeroSection({ businessInfo }) {
                     <div
                       className="wb-piece wb-strip"
                       style={{
-                        background: '#FDEBB6',
+                        background: activeLaptopTheme.secondaryBg,
                         border: '1.6px solid #151311',
                         borderRadius: '10px',
                         padding: '0.4rem 0.55rem',

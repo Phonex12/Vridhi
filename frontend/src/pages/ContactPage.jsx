@@ -5,6 +5,26 @@ import { RangoliMotif } from '../components/RangoliMotif';
 import { SeoHead } from '../components/SeoHead';
 import { submitContactForm, validateContactForm } from '../services/contactService';
 
+const BUSINESS_CATEGORIES = [
+  'Retail Shop',
+  'Salon & Studio',
+  'Clinic / Vet Care',
+  'Restaurant / Cafe',
+  'Local Service',
+  'Other',
+];
+
+const REQUIREMENT_FEATURES = [
+  'Custom Website',
+  'Digital Catalog / Menu',
+  'Online Bookings',
+  'QR Code Standee',
+  'Google Search & Maps',
+  'Owner Update Access',
+];
+
+const PROJECT_STATUSES = ['Starting from scratch', 'Redesigning existing site'];
+
 export function ContactPage({ businessInfo }) {
   const pageRef = useRef(null);
   const services = businessInfo?.services || [];
@@ -17,6 +37,9 @@ export function ContactPage({ businessInfo }) {
     phone: '',
     email: '',
     serviceRequired: services[0]?.title || 'Custom Business Website',
+    businessCategory: 'Retail Shop',
+    selectedFeatures: ['Custom Website', 'Google Search & Maps'],
+    projectStatus: 'Starting from scratch',
     message: '',
   });
   const [errors, setErrors] = useState({});
@@ -49,6 +72,18 @@ export function ContactPage({ businessInfo }) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
     if (submitError) setSubmitError('');
+  };
+
+  const toggleFeature = (feature) => {
+    setForm((prev) => {
+      const exists = prev.selectedFeatures.includes(feature);
+      return {
+        ...prev,
+        selectedFeatures: exists
+          ? prev.selectedFeatures.filter((item) => item !== feature)
+          : [...prev.selectedFeatures, feature],
+      };
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -102,6 +137,9 @@ export function ContactPage({ businessInfo }) {
       phone: '',
       email: '',
       serviceRequired: services[0]?.title || 'Custom Business Website',
+      businessCategory: 'Retail Shop',
+      selectedFeatures: ['Custom Website', 'Google Search & Maps'],
+      projectStatus: 'Starting from scratch',
       message: '',
     });
   };
@@ -153,7 +191,7 @@ export function ContactPage({ businessInfo }) {
                 lineHeight: 1.65,
               }}
             >
-              Share your business name, goals, and contact information. We build websites for shops, salons, vet clinics, restaurants, and every local business.
+              Select your requirements below and share your contact information—we build tailored websites for every small local business.
             </p>
           </div>
 
@@ -164,7 +202,8 @@ export function ContactPage({ businessInfo }) {
                 className="contact-reveal comic-panel halftone-dots"
                 style={{
                   padding: '1.15rem',
-                  background: 'var(--mint-soft)',
+                  background: 'rgba(255, 249, 235, 0.78)',
+                  backdropFilter: 'blur(3px)',
                   boxShadow: 'var(--shadow-comic-sage)',
                   display: 'grid',
                   gap: '0.65rem',
@@ -205,7 +244,8 @@ export function ContactPage({ businessInfo }) {
                 className="contact-reveal comic-panel"
                 style={{
                   padding: '1.2rem',
-                  background: 'var(--paper)',
+                  background: 'rgba(255, 249, 235, 0.78)',
+                  backdropFilter: 'blur(3px)',
                   display: 'grid',
                   gap: '0.9rem',
                 }}
@@ -272,12 +312,13 @@ export function ContactPage({ businessInfo }) {
               </div>
             </div>
 
-            {/* RIGHT: Express-Connected Contact Form */}
+            {/* RIGHT: Express-Connected Contact Form + Requirement Builder */}
             <div
               className="contact-reveal comic-panel"
               style={{
                 padding: 'clamp(1.25rem, 3vw, 2rem)',
-                background: 'var(--paper)',
+                background: 'rgba(255, 249, 235, 0.88)',
+                backdropFilter: 'blur(4px)',
                 boxShadow: 'var(--shadow-comic-coral)',
               }}
             >
@@ -290,8 +331,13 @@ export function ContactPage({ businessInfo }) {
                     Thank You, {submittedRecord.name}!
                   </h2>
                   <p style={{ fontSize: '0.95rem', color: 'var(--charcoal)', lineHeight: 1.6 }}>
-                    Your enquiry for <strong>{submittedRecord.businessName}</strong> ({submittedRecord.serviceRequired}) has been saved successfully by our backend API.
+                    Your requirements for <strong>{submittedRecord.businessName}</strong> ({submittedRecord.serviceRequired}) have been saved successfully.
                   </p>
+                  {submittedRecord.selectedFeatures?.length > 0 && (
+                    <p style={{ fontSize: '0.82rem', color: 'var(--umber)' }}>
+                      Selected features: {submittedRecord.selectedFeatures.join(', ')}
+                    </p>
+                  )}
                   <button
                     type="button"
                     onClick={handleReset}
@@ -302,12 +348,12 @@ export function ContactPage({ businessInfo }) {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate style={{ display: 'grid', gap: '0.95rem' }}>
-                  <div style={{ borderBottom: '2px solid var(--ink)', paddingBottom: '0.65rem' }}>
+                <form onSubmit={handleSubmit} noValidate style={{ display: 'grid', gap: '0.9rem' }}>
+                  <div style={{ borderBottom: '2px solid var(--ink)', paddingBottom: '0.6rem' }}>
                     <h2 className="font-display-comic" style={{ fontSize: '1.75rem' }}>
-                      Send Your Business Enquiry
+                      Share Your Requirements
                     </h2>
-                    <p style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', marginTop: '0.15rem' }}>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--ink-muted)', marginTop: '0.15rem' }}>
                       Fields marked with * are required.
                     </p>
                   </div>
@@ -327,6 +373,98 @@ export function ContactPage({ businessInfo }) {
                       {submitError}
                     </div>
                   )}
+
+                  {/* Interactive Requirement Builder: Business Category & Project Status */}
+                  <div>
+                    <span className="font-label-comic" style={{ display: 'block', fontSize: '0.76rem', fontWeight: 800, marginBottom: '0.35rem' }}>
+                      Business Category
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                      {BUSINESS_CATEGORIES.map((cat) => {
+                        const active = form.businessCategory === cat;
+                        return (
+                          <button
+                            key={cat}
+                            type="button"
+                            onClick={() => updateField('businessCategory', cat)}
+                            className="font-label-comic"
+                            style={{
+                              padding: '0.28rem 0.65rem',
+                              borderRadius: '9999px',
+                              border: '1.6px solid var(--ink)',
+                              background: active ? 'var(--marigold)' : 'var(--cream)',
+                              fontSize: '0.74rem',
+                              fontWeight: 800,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {cat}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="font-label-comic" style={{ display: 'block', fontSize: '0.76rem', fontWeight: 800, marginBottom: '0.35rem' }}>
+                      Needed Features
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                      {REQUIREMENT_FEATURES.map((feat) => {
+                        const active = form.selectedFeatures.includes(feat);
+                        return (
+                          <button
+                            key={feat}
+                            type="button"
+                            onClick={() => toggleFeature(feat)}
+                            className="font-label-comic"
+                            style={{
+                              padding: '0.28rem 0.65rem',
+                              borderRadius: '9999px',
+                              border: '1.6px solid var(--ink)',
+                              background: active ? 'var(--coral)' : 'var(--cream)',
+                              color: active ? 'var(--paper)' : 'var(--ink)',
+                              fontSize: '0.74rem',
+                              fontWeight: 800,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {feat}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="font-label-comic" style={{ display: 'block', fontSize: '0.76rem', fontWeight: 800, marginBottom: '0.35rem' }}>
+                      Current Status
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                      {PROJECT_STATUSES.map((status) => {
+                        const active = form.projectStatus === status;
+                        return (
+                          <button
+                            key={status}
+                            type="button"
+                            onClick={() => updateField('projectStatus', status)}
+                            className="font-label-comic"
+                            style={{
+                              padding: '0.3rem 0.72rem',
+                              borderRadius: '10px',
+                              border: '1.6px solid var(--ink)',
+                              background: active ? 'var(--mint)' : 'var(--cream)',
+                              fontSize: '0.75rem',
+                              fontWeight: 800,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {status}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.85rem' }}>
                     <div>
@@ -398,7 +536,7 @@ export function ContactPage({ businessInfo }) {
 
                   <div>
                     <label htmlFor="dc-service" className="font-label-comic" style={{ display: 'block', fontSize: '0.78rem', fontWeight: 800, marginBottom: '0.3rem' }}>
-                      Service Required *
+                      Primary Service *
                     </label>
                     <select
                       id="dc-service"
@@ -424,10 +562,10 @@ export function ContactPage({ businessInfo }) {
                     </label>
                     <textarea
                       id="dc-message"
-                      rows={4}
+                      rows={3}
                       value={form.message}
                       onChange={(e) => updateField('message', e.target.value)}
-                      placeholder="Tell us about your business and what you would like to build..."
+                      placeholder="Share any specific goals, timeline, or ideas..."
                       style={{ ...inputStyle(errors.message), resize: 'vertical' }}
                     />
                     {errors.message && <p style={errorTextStyle}>{errors.message}</p>}
@@ -440,7 +578,7 @@ export function ContactPage({ businessInfo }) {
                     className="comic-btn-primary"
                     style={{ width: '100%', opacity: submitting ? 0.65 : 1 }}
                   >
-                    {submitting ? 'Submitting Enquiry...' : 'Submit Enquiry'}
+                    {submitting ? 'Submitting Enquiry...' : 'Submit Requirements'}
                   </button>
                 </form>
               )}
@@ -464,12 +602,12 @@ export function ContactPage({ businessInfo }) {
 function inputStyle(hasError) {
   return {
     width: '100%',
-    padding: '0.74rem 0.9rem',
+    padding: '0.72rem 0.88rem',
     borderRadius: '12px',
     border: `2px solid ${hasError ? '#C45740' : '#151311'}`,
     background: 'var(--cream)',
     color: 'var(--ink)',
-    fontSize: '0.92rem',
+    fontSize: '0.9rem',
   };
 }
 

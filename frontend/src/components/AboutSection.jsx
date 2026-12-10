@@ -175,22 +175,22 @@ export function AboutSection({ businessInfo }) {
                   <rect x="282" y="54" width="66" height="36" rx="6" fill="#FDF0C4" stroke="#E39354" strokeWidth="1.4" />
 
                   {/* Animated Pulse Ring on Map Location */}
-                  <circle className="gmap-pulse-ring" cx="195" cy="64" r="16" fill="#E1765F" fillOpacity="0.38" />
-                  <ellipse cx="195" cy="66" rx="10" ry="4" fill="#151311" fillOpacity="0.22" />
+                  <circle className="gmap-pulse-ring" cx="190" cy="80" r="15" fill="#E1765F" fillOpacity="0.38" />
+                  <ellipse cx="190" cy="82" rx="10" ry="4" fill="#151311" fillOpacity="0.22" />
 
                   {/* Comic Map Pin */}
-                  <g className="gmap-pin-float" transform="translate(195, 58)">
+                  <g className="gmap-pin-float" transform="translate(190, 74)">
                     <path
-                      d="M0 -36 C-12 -36 -20 -27 -20 -16 C-20 -2 0 12 0 12 C0 12 20 -2 20 -16 C20 -27 12 -36 0 -36 Z"
+                      d="M0 -34 C-11 -34 -18 -25 -18 -15 C-18 -2 0 11 0 11 C0 11 18 -2 18 -15 C18 -25 11 -34 0 -34 Z"
                       fill="#E1765F"
                       stroke="#151311"
                       strokeWidth="2.4"
                     />
-                    <circle cx="0" cy="-17" r="7" fill="#FFFDF7" stroke="#151311" strokeWidth="2" />
+                    <circle cx="0" cy="-16" r="6.5" fill="#FFFDF7" stroke="#151311" strokeWidth="2" />
                   </g>
 
                   {/* Map Label Tag */}
-                  <g transform="translate(222, 42)">
+                  <g transform="translate(216, 56)">
                     <rect width="128" height="28" rx="8" fill="#FFFDF7" stroke="#151311" strokeWidth="1.8" />
                     <text x="10" y="18" fill="#151311" fontSize="10.5" fontWeight="800" fontFamily="Manrope, sans-serif">
                       Listed on Google Maps

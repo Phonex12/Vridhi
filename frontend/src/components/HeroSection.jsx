@@ -70,15 +70,20 @@ export function HeroSection({ businessInfo }) {
           '-=0.38'
         );
 
-      const buildTl = gsap.timeline({ repeat: -1, repeatDelay: 2.8 });
+      const buildTl = gsap.timeline();
       buildTl
-        .set('.wb-piece', { opacity: 0, y: 12 })
-        .to('.wb-nav', { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' })
-        .to('.wb-hero-copy', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.2')
-        .to('.wb-hero-arch', { opacity: 1, y: 0, duration: 0.55, ease: 'back.out(1.25)' }, '-=0.32')
-        .to('.wb-strip', { opacity: 1, y: 0, duration: 0.48, stagger: 0.14, ease: 'power3.out' }, '-=0.2')
-        .to({}, { duration: 3.0 })
-        .to('.wb-piece', { opacity: 0, duration: 0.45, ease: 'power1.in' });
+        .from('.wb-nav', { opacity: 0, y: 8, duration: 0.4, ease: 'power3.out' })
+        .from('.wb-hero-copy', { opacity: 0, y: 10, duration: 0.45, ease: 'power3.out' }, '-=0.2')
+        .from('.wb-hero-arch', { opacity: 0, y: 10, duration: 0.5, ease: 'back.out(1.25)' }, '-=0.3')
+        .from('.wb-strip', { opacity: 0, y: 10, duration: 0.42, stagger: 0.12, ease: 'power3.out' }, '-=0.2');
+
+      gsap.to('.wb-hero-arch', {
+        y: -3,
+        duration: 2.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+      });
     }, heroRef);
 
     return () => ctx.revert();

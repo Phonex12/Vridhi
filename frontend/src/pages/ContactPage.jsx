@@ -259,21 +259,29 @@ export function ContactPage({ businessInfo }) {
                     <strong className="font-label-comic" style={{ display: 'block', fontSize: '0.74rem', textTransform: 'uppercase', color: '#C45740' }}>
                       Phone
                     </strong>
-                    <span>{placeholders.phone}</span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+                      {(placeholders.phones || ['8010195792', '8793818185']).map((num) => (
+                        <a
+                          key={num}
+                          href={`tel:${num}`}
+                          style={{ fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                        >
+                          {num}
+                        </a>
+                      ))}
+                    </div>
                   </div>
 
                   <div>
                     <strong className="font-label-comic" style={{ display: 'block', fontSize: '0.74rem', textTransform: 'uppercase', color: '#C45740' }}>
                       Email
                     </strong>
-                    <span>{placeholders.email}</span>
-                  </div>
-
-                  <div>
-                    <strong className="font-label-comic" style={{ display: 'block', fontSize: '0.74rem', textTransform: 'uppercase', color: '#5E805D' }}>
-                      Business Location
-                    </strong>
-                    <span>{placeholders.location}</span>
+                    <a
+                      href={`mailto:${placeholders.email || 'vridhibuild@gmail.com'}`}
+                      style={{ fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+                    >
+                      {placeholders.email || 'vridhibuild@gmail.com'}
+                    </a>
                   </div>
                 </div>
 

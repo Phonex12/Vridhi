@@ -172,10 +172,20 @@ export function Footer({ businessInfo }) {
             >
               Contact Details
             </h3>
-            <div style={{ display: 'grid', gap: '0.6rem', fontSize: '0.84rem', color: 'var(--charcoal)', fontWeight: 500 }}>
-              <span>{placeholders.phone}</span>
-              <span>{placeholders.email}</span>
-              <span>{placeholders.location}</span>
+            <div style={{ display: 'grid', gap: '0.6rem', fontSize: '0.84rem', color: 'var(--charcoal)', fontWeight: 600 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                {(placeholders.phones || ['8010195792', '8793818185']).map((num) => (
+                  <a key={num} href={`tel:${num}`} style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                    {num}
+                  </a>
+                ))}
+              </div>
+              <a
+                href={`mailto:${placeholders.email || 'vridhibuild@gmail.com'}`}
+                style={{ textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                {placeholders.email || 'vridhibuild@gmail.com'}
+              </a>
               <Link
                 to="/contact"
                 className="comic-btn-secondary"

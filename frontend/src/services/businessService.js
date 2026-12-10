@@ -147,14 +147,12 @@ export const FALLBACK_BUSINESS_INFO = {
     },
   ],
   contactPlaceholders: {
-    phone: import.meta.env.VITE_BUSINESS_PHONE || '[Business Phone Placeholder — Not Yet Supplied]',
+    phones: ['8010195792', '8793818185'],
+    phone: import.meta.env.VITE_BUSINESS_PHONE || '8010195792, 8793818185',
     whatsapp:
       import.meta.env.VITE_WHATSAPP_NUMBER ||
       '[WhatsApp Number Placeholder — Configure via VITE_WHATSAPP_NUMBER]',
-    email: import.meta.env.VITE_BUSINESS_EMAIL || '[Business Email Placeholder — Not Yet Supplied]',
-    location:
-      import.meta.env.VITE_BUSINESS_ADDRESS ||
-      '[Business Studio Address Placeholder — Location Details Pending]',
+    email: import.meta.env.VITE_BUSINESS_EMAIL || 'vridhibuild@gmail.com',
     socials: [
       { platform: 'Instagram', label: '[Instagram Handle Placeholder]' },
       { platform: 'LinkedIn', label: '[LinkedIn Page Placeholder]' },

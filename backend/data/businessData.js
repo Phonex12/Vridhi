@@ -141,10 +141,10 @@ export const BUSINESS_INFO = {
     },
   ],
   contactPlaceholders: {
-    phone: '[Business Phone Placeholder — Not Yet Supplied]',
+    phones: ['8010195792', '8793818185'],
+    phone: '8010195792, 8793818185',
     whatsapp: '[WhatsApp Number Placeholder — Configure via VITE_WHATSAPP_NUMBER]',
-    email: '[Business Email Placeholder — Not Yet Supplied]',
-    location: '[Business Studio Address Placeholder — Location Details Pending]',
+    email: 'vridhibuild@gmail.com',
     socials: [
       { platform: 'Instagram', label: '[Instagram Handle Placeholder]' },
       { platform: 'LinkedIn', label: '[LinkedIn Page Placeholder]' },

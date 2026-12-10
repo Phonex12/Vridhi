@@ -29,7 +29,7 @@ export function ContactPage({ businessInfo }) {
   const pageRef = useRef(null);
   const services = businessInfo?.services || [];
   const placeholders = businessInfo?.contactPlaceholders || {};
-  const configuredWhatsapp = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/[^\d]/g, '');
+  const configuredWhatsapp = (import.meta.env.VITE_WHATSAPP_NUMBER || '918010195792').replace(/[^\d]/g, '');
 
   const [form, setForm] = useState({
     name: '',

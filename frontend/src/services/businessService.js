@@ -149,9 +149,7 @@ export const FALLBACK_BUSINESS_INFO = {
   contactPlaceholders: {
     phones: ['8010195792', '8793818185'],
     phone: import.meta.env.VITE_BUSINESS_PHONE || '8010195792, 8793818185',
-    whatsapp:
-      import.meta.env.VITE_WHATSAPP_NUMBER ||
-      '[WhatsApp Number Placeholder — Configure via VITE_WHATSAPP_NUMBER]',
+    whatsapp: '8010195792',
     email: import.meta.env.VITE_BUSINESS_EMAIL || 'vridhibuild@gmail.com',
     socials: [
       { platform: 'Instagram', label: '[Instagram Handle Placeholder]' },

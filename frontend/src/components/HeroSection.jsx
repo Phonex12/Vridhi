@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { gsap, prefersReducedMotion } from '../animations/gsapSetup';
 import { useComicParallax } from '../animations/useComicParallax';
 import { RangoliMotif } from './RangoliMotif';
@@ -100,10 +99,6 @@ export function HeroSection({ businessInfo }) {
     }
   };
 
-  const scrollToServices = () => {
-    document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section
       id="hero"
@@ -158,27 +153,6 @@ export function HeroSection({ businessInfo }) {
             >
               {businessInfo?.heroIntro}
             </p>
-
-            <div className="hero-stagger" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', paddingTop: '0.15rem' }}>
-              <button
-                type="button"
-                onClick={scrollToServices}
-                data-comic-interactive="true"
-                className="comic-btn-primary"
-                style={{ padding: '0.75rem 1.4rem', fontSize: '0.9rem' }}
-              >
-                Explore Our Services
-              </button>
-
-              <Link
-                to="/contact"
-                data-comic-interactive="true"
-                className="comic-btn-secondary"
-                style={{ padding: '0.75rem 1.4rem', fontSize: '0.9rem' }}
-              >
-                Contact Us
-              </Link>
-            </div>
           </div>
 
           {/* RIGHT SIDE: Laptop with Interactive Style / Theme Switcher */}

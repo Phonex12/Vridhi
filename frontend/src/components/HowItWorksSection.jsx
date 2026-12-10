@@ -35,7 +35,7 @@ export function HowItWorksSection({ businessInfo }) {
           </span>
           <h2
             className="font-display-comic"
-            style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.75rem)', marginTop: '0.7rem', lineHeight: 1.12 }}
+            style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.75rem)', marginTop: '0.7rem', lineHeight: 1.25 }}
           >
             Getting Your Business Online Is Simple.
           </h2>

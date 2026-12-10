@@ -305,7 +305,7 @@ export function ServicesSection({ businessInfo }) {
           </span>
           <h2
             className="font-display-comic"
-            style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.35rem)', marginTop: '0.55rem', lineHeight: 1.12 }}
+            style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.35rem)', marginTop: '0.55rem', lineHeight: 1.24 }}
           >
             Everything Your Business Needs Online.
           </h2>

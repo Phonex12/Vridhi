@@ -211,7 +211,7 @@ export function AboutSection({ businessInfo }) {
 
             <h2
               className="about-reveal font-display-comic"
-              style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.45rem)', lineHeight: 1.12 }}
+              style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.45rem)', lineHeight: 1.26 }}
             >
               {about.headline}
             </h2>

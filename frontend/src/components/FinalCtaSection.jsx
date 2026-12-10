@@ -56,7 +56,7 @@ export function FinalCtaSection({
           <div style={{ position: 'relative', zIndex: 2, maxWidth: '660px', margin: '0 auto' }}>
             <h2
               className="font-display-comic"
-              style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.75rem)', lineHeight: 1.12 }}
+              style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.75rem)', lineHeight: 1.25 }}
             >
               {title}
             </h2>

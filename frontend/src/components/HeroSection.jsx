@@ -124,7 +124,7 @@ export function HeroSection({ businessInfo }) {
               className="hero-stagger font-display-comic"
               style={{
                 fontSize: 'clamp(2.3rem, 4.4vw, 3.65rem)',
-                lineHeight: 1.08,
+                lineHeight: 1.22,
                 color: 'var(--ink)',
               }}
             >

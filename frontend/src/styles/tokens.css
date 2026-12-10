@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Shivaraja';
+  src: url('../assets/fonts/Shivaraja.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Traditional Indian Folk Mural Palette (Golden Turmeric Ochre + Terracotta Crimson + Espresso Ink) */
   --ochre: #f2c363;
@@ -31,7 +39,7 @@
   --ink-muted: #663d25;
 
   /* Typography */
-  --font-display: 'Galada', Georgia, serif;
+  --font-display: 'Shivaraja', 'Galada', Georgia, serif;
   --font-label: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 

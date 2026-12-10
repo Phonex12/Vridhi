@@ -187,7 +187,7 @@ export function ContactPage({ businessInfo }) {
               style={{
                 fontSize: 'clamp(2.25rem, 4.4vw, 3.45rem)',
                 marginTop: '0.75rem',
-                lineHeight: 1.1,
+                lineHeight: 1.22,
               }}
             >
               Let&apos;s Build Your Business&apos;s Digital Home.

@@ -27,12 +27,12 @@ export function HomePage({ businessInfo }) {
   return (
     <>
       <SeoHead
-        title="ProgBuild — Websites & Digital Presence for Small Businesses"
-        description="ProgBuild helps small and independent businesses—shops, salons, vet clinics, restaurants, and local services—build their online presence."
+        title="Vridhi — Websites & Digital Presence for Small Businesses"
+        description="Vridhi helps small and independent businesses—shops, salons, vet clinics, restaurants, and local services—build their online presence."
         structuredData={{
           '@context': 'https://schema.org',
           '@type': 'ProfessionalService',
-          name: businessInfo?.name || 'ProgBuild',
+          name: businessInfo?.name || 'Vridhi',
           description: businessInfo?.about?.mission,
         }}
       />

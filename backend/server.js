@@ -53,5 +53,5 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 app.listen(PORT, () => {
-  console.log(`ProgBuild Express API running at http://localhost:${PORT}`);
+  console.log(`Vridhi Express API running at http://localhost:${PORT}`);
 });

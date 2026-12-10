@@ -128,7 +128,7 @@ export function ContactPage({ businessInfo }) {
   const handleWhatsAppClick = () => {
     if (configuredWhatsapp) {
       const text = encodeURIComponent(
-        `Hello ${businessInfo?.name || 'ProgBuild'}, I would like to enquire about a website for my business.`
+        `Hello ${businessInfo?.name || 'Vridhi'}, I would like to enquire about a website for my business.`
       );
       window.open(`https://wa.me/${configuredWhatsapp}?text=${text}`, '_blank', 'noopener,noreferrer');
       return;
@@ -157,8 +157,8 @@ export function ContactPage({ businessInfo }) {
   return (
     <div ref={pageRef}>
       <SeoHead
-        title="Contact Us — ProgBuild Digital Services for Small Businesses"
-        description="Contact ProgBuild to build a custom website, digital catalog, QR code tool, or online booking flow for your local shop, salon, vet clinic, restaurant, or service business."
+        title="Contact Us — Vridhi Digital Services for Small Businesses"
+        description="Contact Vridhi to build a custom website, digital catalog, QR code tool, or online booking flow for your local shop, salon, vet clinic, restaurant, or service business."
       />
 
       <section className="section-band" style={{ paddingTop: '3.25rem', position: 'relative' }}>

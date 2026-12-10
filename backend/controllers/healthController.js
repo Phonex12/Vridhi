@@ -4,7 +4,7 @@ export function getHealth(_req, res) {
   const pythonConfig = getPythonConfig();
   res.status(200).json({
     success: true,
-    service: 'progbuild-api',
+    service: 'vridhi-api',
     status: 'healthy',
     timestamp: new Date().toISOString(),
     integrations: {

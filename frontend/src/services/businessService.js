@@ -1,18 +1,18 @@
 import { apiRequest } from './apiClient';
 
 /**
- * ProgBuild business & service catalog for all small local businesses
+ * Vridhi business & service catalog for all small local businesses
  * (mirrored cleanly and hydrated from the Express / future Python REST API).
  */
 export const FALLBACK_BUSINESS_INFO = {
-  name: 'ProgBuild',
+  name: 'Vridhi',
   tagline: 'Every Small Business Deserves a Digital Presence.',
   heroIntro:
     'We build custom websites, digital catalogs, QR tools, and online bookings for local shops, salons, vet clinics, restaurants, and independent businesses.',
   about: {
     headline: 'Helping Local Businesses Go Digital.',
     mission:
-      'We believe every local business deserves an opportunity to grow online. ProgBuild helps small business owners establish their digital identity through affordable, attractive, and easy-to-manage website solutions.',
+      'We believe every local business deserves an opportunity to grow online. Vridhi helps small business owners establish their digital identity through affordable, attractive, and easy-to-manage website solutions.',
     pillars: [
       {
         id: 'affordable',

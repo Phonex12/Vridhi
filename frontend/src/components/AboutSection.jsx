@@ -205,7 +205,7 @@ export function AboutSection({ businessInfo }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div className="about-reveal">
               <span className="comic-stamp" style={{ background: 'var(--gulab-soft)' }}>
-                About {businessInfo?.name || 'ProgBuild'}
+                About {businessInfo?.name || 'Vridhi'}
               </span>
             </div>
 

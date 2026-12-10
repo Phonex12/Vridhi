@@ -64,7 +64,7 @@ export function Footer({ businessInfo }) {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <div>
               <span className="font-display-comic" style={{ fontSize: '1.55rem', color: 'var(--ink)' }}>
-                {businessInfo?.name || 'ProgBuild'}
+                {businessInfo?.name || 'Vridhi'}
               </span>
               <p style={{ fontSize: '0.74rem', color: 'var(--coral-deep)', fontWeight: 700, marginTop: '0.15rem' }}>
                 {businessInfo?.tagline || 'Every Small Business Deserves a Digital Presence.'}
@@ -210,7 +210,7 @@ export function Footer({ businessInfo }) {
             fontWeight: 600,
           }}
         >
-          <span>© {new Date().getFullYear()} {businessInfo?.name || 'ProgBuild'}. Original Indian Folk-Art Showcase.</span>
+          <span>© {new Date().getFullYear()} {businessInfo?.name || 'Vridhi'}. Original Indian Folk-Art Showcase.</span>
           <button
             type="button"
             onClick={scrollTop}

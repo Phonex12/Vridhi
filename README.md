@@ -1,4 +1,4 @@
-# ProgBuild — Traditional Indian Folk-Art Digital Presence Platform for Small Businesses
+# Vridhi — Traditional Indian Folk-Art Digital Presence Platform for Small Businesses
 
 A two-page interactive web application built with **React.js (JavaScript)**, **React Router**, **GSAP + ScrollTrigger**, **SVG/Canvas illustrations**, and a modular **Node.js + Express REST API** ready for future **Python FastAPI/Flask** integration.
 

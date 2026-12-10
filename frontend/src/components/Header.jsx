@@ -80,7 +80,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => handleSectionNav('hero')}
-          aria-label="ProgBuild Home"
+          aria-label="Vridhi Home"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -100,7 +100,7 @@ export function Header() {
               color: 'var(--ink)',
             }}
           >
-            Prog<span style={{ color: 'var(--coral-deep)' }}>Build</span>
+            Vri<span style={{ color: 'var(--coral-deep)' }}>dhi</span>
           </span>
         </button>
 

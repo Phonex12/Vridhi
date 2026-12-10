@@ -140,21 +140,47 @@ function RickshawDragTrack() {
           }}
         />
 
-        {/* Animated Trail / Trace left behind the Rickshaw */}
+        {/* Traditional Indian Rangoli, Marigold & Kolam Vine Trace left behind the Rickshaw */}
         <div
           aria-hidden="true"
           style={{
             position: 'absolute',
-            left: '8px',
-            bottom: '9px',
-            height: '8px',
-            width: `calc(${progress} * (100% - ${rickshawWidth + 24}px))`,
-            borderRadius: '9999px',
-            background: 'linear-gradient(90deg, #F5D35C 0%, #E1765F 65%, #C94B2B 100%)',
-            border: progress > 0.02 ? '1.4px solid #1E0F07' : 'none',
+            left: '10px',
+            bottom: '5px',
+            height: '24px',
+            width: `calc(${progress} * (100% - ${rickshawWidth + 20}px))`,
+            overflow: 'hidden',
             transition: dragging ? 'none' : 'width 0.2s ease-out',
+            zIndex: 2,
           }}
-        />
+        >
+          <svg width="640" height="24" viewBox="0 0 640 24" fill="none" style={{ display: 'block' }}>
+            <defs>
+              <pattern id="indian-trail-motif" width="40" height="24" patternUnits="userSpaceOnUse">
+                {/* Flowing terracotta-umber vine wave */}
+                <path
+                  d="M0 13 Q10 6 20 13 T40 13"
+                  stroke="#9E2D18"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                {/* Kolam diamond motif */}
+                <path d="M10 4 L13.5 8 L10 12 L6.5 8 Z" fill="#F5D35C" stroke="#1E0F07" strokeWidth="1" />
+                <circle cx="10" cy="8" r="1.2" fill="#C94B2B" />
+                {/* Miniature marigold & lotus blossom */}
+                <circle cx="29" cy="13" r="5" fill="#F7D554" stroke="#1E0F07" strokeWidth="1" />
+                <circle cx="29" cy="13" r="2.2" fill="#C94B2B" />
+                {/* Tiny sage leaf accent */}
+                <path d="M21 17 Q24 14 26 18 Q23 20 21 17 Z" fill="#536B42" />
+                {/* White kolam dots */}
+                <circle cx="3" cy="18" r="1.3" fill="#FFFDF7" stroke="#5B2C16" strokeWidth="0.7" />
+                <circle cx="37" cy="6" r="1.3" fill="#FFFDF7" stroke="#5B2C16" strokeWidth="0.7" />
+              </pattern>
+            </defs>
+            <rect width="640" height="24" fill="url(#indian-trail-motif)" />
+          </svg>
+        </div>
 
         {/* Destination Arch Marker on the Right */}
         <div

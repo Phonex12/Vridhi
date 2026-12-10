@@ -2,285 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap, prefersReducedMotion } from '../animations/gsapSetup';
 
-/**
- * Interactive drag-the-rickshaw track for Custom Business Website:
- * Users drag the mini folk rickshaw from start to end, leaving behind an ink & marigold trace;
- * reaching the end pops up the "Enquire for This Service" button linking to /contact.
- */
-function RickshawDragTrack() {
-  const trackRef = useRef(null);
-  const popRef = useRef(null);
-  const [progress, setProgress] = useState(0);
-  const [dragging, setDragging] = useState(false);
-  const [unlocked, setUnlocked] = useState(false);
-
-  const rickshawWidth = 72;
-
-  useEffect(() => {
-    if (unlocked && popRef.current && !prefersReducedMotion()) {
-      gsap.fromTo(
-        popRef.current,
-        { scale: 0.55, y: 12, opacity: 0 },
-        { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.9)' }
-      );
-    }
-  }, [unlocked]);
-
-  const updateProgressFromClientX = (clientX) => {
-    const trackEl = trackRef.current;
-    if (!trackEl) return;
-    const rect = trackEl.getBoundingClientRect();
-    const usableWidth = Math.max(rect.width - rickshawWidth - 16, 40);
-    const raw = (clientX - rect.left - rickshawWidth / 2 - 8) / usableWidth;
-    const clamped = Math.max(0, Math.min(1, raw));
-    if (clamped >= 0.88) {
-      setProgress(1);
-      setUnlocked(true);
-      setDragging(false);
-    } else {
-      setProgress(clamped);
-    }
-  };
-
-  const handlePointerDown = (e) => {
-    if (unlocked) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setDragging(true);
-    updateProgressFromClientX(e.clientX);
-  };
-
-  const handlePointerMove = (e) => {
-    if (!dragging || unlocked) return;
-    updateProgressFromClientX(e.clientX);
-  };
-
-  const handlePointerUp = () => {
-    setDragging(false);
-  };
-
-  const handleReset = () => {
-    setUnlocked(false);
-    setProgress(0);
-  };
-
-  const wheelAngle = progress * 540;
-
-  return (
-    <div
-      style={{
-        width: '100%',
-        background: 'linear-gradient(155deg, #FFFDF7 0%, #FDF0C4 100%)',
-        border: '2px solid var(--ink)',
-        borderRadius: '14px',
-        padding: '0.85rem 1rem',
-        boxShadow: '3.5px 3.5px 0 var(--ink)',
-        display: 'grid',
-        gap: '0.6rem',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-        <span
-          className="font-label-comic"
-          style={{
-            fontSize: '0.72rem',
-            fontWeight: 800,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            color: unlocked ? '#536B42' : '#9E2D18',
-          }}
-        >
-          {unlocked ? 'Destination Reached!' : 'Drag Rickshaw to the End to Enquire'}
-        </span>
-        {unlocked && (
-          <button
-            type="button"
-            onClick={handleReset}
-            className="font-label-comic"
-            style={{
-              background: 'transparent',
-              border: 'none',
-              padding: 0,
-              fontSize: '0.72rem',
-              fontWeight: 800,
-              color: 'var(--umber)',
-              textDecoration: 'underline',
-              cursor: 'pointer',
-            }}
-          >
-            Drag Again
-          </button>
-        )}
-      </div>
-
-      {/* Interactive Road Track */}
-      <div
-        ref={trackRef}
-        style={{
-          position: 'relative',
-          height: '66px',
-          borderRadius: '12px',
-          border: '1.8px solid var(--ink)',
-          background: 'rgba(255, 249, 235, 0.9)',
-          overflow: 'hidden',
-          touchAction: 'none',
-          userSelect: 'none',
-        }}
-      >
-        {/* Dashed baseline road */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            left: '10px',
-            right: '14px',
-            bottom: '12px',
-            height: '2px',
-            background:
-              'repeating-linear-gradient(90deg, rgba(91,44,22,0.28) 0 10px, transparent 10px 18px)',
-          }}
-        />
-
-        {/* Traditional Indian Rangoli, Marigold & Kolam Vine Trace left behind the Rickshaw */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            left: '10px',
-            bottom: '5px',
-            height: '24px',
-            width: `calc(${progress} * (100% - ${rickshawWidth + 20}px))`,
-            overflow: 'hidden',
-            transition: dragging ? 'none' : 'width 0.2s ease-out',
-            zIndex: 2,
-          }}
-        >
-          <svg width="640" height="24" viewBox="0 0 640 24" fill="none" style={{ display: 'block' }}>
-            <defs>
-              <pattern id="indian-trail-motif" width="40" height="24" patternUnits="userSpaceOnUse">
-                {/* Flowing terracotta-umber vine wave */}
-                <path
-                  d="M0 13 Q10 6 20 13 T40 13"
-                  stroke="#9E2D18"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                {/* Kolam diamond motif */}
-                <path d="M10 4 L13.5 8 L10 12 L6.5 8 Z" fill="#F5D35C" stroke="#1E0F07" strokeWidth="1" />
-                <circle cx="10" cy="8" r="1.2" fill="#C94B2B" />
-                {/* Miniature marigold & lotus blossom */}
-                <circle cx="29" cy="13" r="5" fill="#F7D554" stroke="#1E0F07" strokeWidth="1" />
-                <circle cx="29" cy="13" r="2.2" fill="#C94B2B" />
-                {/* Tiny sage leaf accent */}
-                <path d="M21 17 Q24 14 26 18 Q23 20 21 17 Z" fill="#536B42" />
-                {/* White kolam dots */}
-                <circle cx="3" cy="18" r="1.3" fill="#FFFDF7" stroke="#5B2C16" strokeWidth="0.7" />
-                <circle cx="37" cy="6" r="1.3" fill="#FFFDF7" stroke="#5B2C16" strokeWidth="0.7" />
-              </pattern>
-            </defs>
-            <rect width="640" height="24" fill="url(#indian-trail-motif)" />
-          </svg>
-        </div>
-
-        {/* Destination Arch Marker on the Right */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            right: '10px',
-            bottom: '10px',
-            padding: '0.18rem 0.45rem',
-            borderRadius: '8px 8px 3px 3px',
-            border: '1.6px solid #1E0F07',
-            background: unlocked ? '#9EC09C' : '#FDEBB6',
-            fontSize: '0.62rem',
-            fontWeight: 800,
-          }}
-          className="font-label-comic"
-        >
-          {unlocked ? 'Ready' : 'Goal'}
-        </div>
-
-        {/* Draggable Mini Folk Auto-Rickshaw */}
-        <div
-          role="slider"
-          tabIndex={0}
-          aria-label="Drag rickshaw to the end to unlock Enquire for This Service"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(progress * 100)}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onKeyDown={(e) => {
-            if (unlocked) return;
-            if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              const next = e.key === 'ArrowRight' ? Math.min(1, progress + 0.25) : 1;
-              if (next >= 0.88) {
-                setProgress(1);
-                setUnlocked(true);
-              } else {
-                setProgress(next);
-              }
-            }
-          }}
-          style={{
-            position: 'absolute',
-            bottom: '6px',
-            left: `calc(8px + ${progress} * (100% - ${rickshawWidth + 24}px))`,
-            width: `${rickshawWidth}px`,
-            height: '54px',
-            cursor: unlocked ? 'default' : dragging ? 'grabbing' : 'grab',
-            transition: dragging ? 'none' : 'left 0.2s ease-out',
-            zIndex: 3,
-          }}
-        >
-          <svg viewBox="0 0 120 88" width="72" height="53" fill="none">
-            <path
-              d="M22 48 L26 18 Q58 8 90 20 L98 46 L86 46 L82 28 L60 25 L56 48 Z"
-              fill="#F5D35C"
-              stroke="#1E0F07"
-              strokeWidth="2.8"
-              strokeLinejoin="round"
-            />
-            <rect x="28" y="26" width="24" height="22" rx="3" fill="#C94B2B" stroke="#1E0F07" strokeWidth="2.2" />
-            <path d="M18 48 L98 46 L106 64 L94 70 L20 70 Z" fill="#C94B2B" stroke="#1E0F07" strokeWidth="2.8" strokeLinejoin="round" />
-            <circle cx="105" cy="56" r="4" fill="#F7D554" stroke="#1E0F07" strokeWidth="1.8" />
-            <g transform={`translate(34, 72) rotate(${wheelAngle})`}>
-              <circle cx="0" cy="0" r="11" fill="#2B160B" stroke="#1E0F07" strokeWidth="2" />
-              <circle cx="0" cy="0" r="6" fill="#F5D35C" />
-              <line x1="-6" y1="0" x2="6" y2="0" stroke="#1E0F07" strokeWidth="1.6" />
-              <line x1="0" y1="-6" x2="0" y2="6" stroke="#1E0F07" strokeWidth="1.6" />
-            </g>
-            <g transform={`translate(88, 72) rotate(${wheelAngle})`}>
-              <circle cx="0" cy="0" r="10" fill="#2B160B" stroke="#1E0F07" strokeWidth="2" />
-              <circle cx="0" cy="0" r="5.5" fill="#F5D35C" />
-              <line x1="-5.5" y1="0" x2="5.5" y2="0" stroke="#1E0F07" strokeWidth="1.6" />
-              <line x1="0" y1="-5.5" x2="0" y2="5.5" stroke="#1E0F07" strokeWidth="1.6" />
-            </g>
-          </svg>
-        </div>
-      </div>
-
-      {/* Pop-Up Enquire Button when Rickshaw Reaches the End */}
-      {unlocked && (
-        <div ref={popRef} style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Link
-            to="/contact"
-            data-comic-interactive="true"
-            className="comic-btn-primary"
-            style={{ padding: '0.6rem 1.25rem', fontSize: '0.84rem' }}
-          >
-            Enquire for This Service
-          </Link>
-        </div>
-      )}
-    </div>
-  );
-}
-
 const PALETTE_THEMES = {
   sage: { bg: '#FFF7DF', dot: '#C94B2B', shadow: 'var(--shadow-comic-sage)' },
   coral: { bg: '#FDE8D8', dot: '#9E2D18', shadow: 'var(--shadow-comic-coral)' },
@@ -562,10 +283,9 @@ export function ServicesSection({ businessInfo }) {
         );
 
       case 'website':
-        return <RickshawDragTrack />;
-
       case 'menu':
-      default:
+      default: {
+        const isMenu = svc.interactiveType === 'menu';
         return (
           <div
             style={{
@@ -593,10 +313,12 @@ export function ServicesSection({ businessInfo }) {
                   color: '#C45740',
                 }}
               >
-                Organized &amp; Mobile-Ready
+                {isMenu ? 'Organized & Mobile-Ready' : 'Tailored to Your Brand'}
               </span>
               <p style={{ fontSize: '0.82rem', color: 'var(--charcoal)', lineHeight: 1.45 }}>
-                Clear categories, item descriptions, and instant mobile browsing for every visitor.
+                {isMenu
+                  ? 'Clear categories, item descriptions, and instant mobile browsing for every visitor.'
+                  : 'Designed around your business story, photos, and offerings—built cleanly for every screen.'}
               </p>
             </div>
             <Link
@@ -609,6 +331,7 @@ export function ServicesSection({ businessInfo }) {
             </Link>
           </div>
         );
+      }
     }
   };
 

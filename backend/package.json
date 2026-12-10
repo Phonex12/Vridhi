@@ -1,0 +1,17 @@
+{
+  "name": "dineconnect-comic-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DineConnect Modular Express REST API (Ready for Python FastAPI/Flask integration)",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0"
+  }
+}

@@ -1,0 +1,51 @@
+:root {
+  /* Traditional Indian Folk Mural Palette (Golden Turmeric Ochre + Terracotta Crimson + Espresso Ink) */
+  --ochre: #f2c363;
+  --ochre-light: #fae4a6;
+  --ochre-deep: #d99b38;
+  --turmeric: #f5d35c;
+  --cream: #fcf0cc;
+  --paper: #fff9eb;
+
+  /* Secondary Traditional Pigments */
+  --terracotta: #c94b2b;
+  --coral: #c94b2b;
+  --coral-deep: #9e2d18;
+  --coral-soft: #fbd9c8;
+  --marigold: #f3c454;
+  --marigold-soft: #fdebb6;
+  --gulab: #e3866c;
+  --gulab-soft: #fbe0d2;
+  --terracotta-soft: #f9dbb8;
+  --sage: #8da677;
+  --sage-deep: #536b42;
+  --mint: #f3e4b2;
+  --mint-soft: #fdf4d4;
+  --turquoise: #4e8c88;
+  --turquoise-soft: #e2efe8;
+
+  /* Contrast & Ink Palette */
+  --charcoal: #2b160b;
+  --ink: #1e0f07;
+  --umber: #5b2c16;
+  --ink-muted: #663d25;
+
+  /* Typography */
+  --font-display: 'Galada', Georgia, serif;
+  --font-label: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Traditional Folk-Art Borders & Offset Shadows */
+  --ink-border: 2px solid var(--ink);
+  --shadow-comic: 3.5px 3.5px 0 var(--ink);
+  --shadow-comic-lg: 5px 5px 0 var(--ink);
+  --shadow-comic-coral: 4px 4px 0 var(--terracotta), 6px 6px 0 var(--ink);
+  --shadow-comic-sage: 4px 4px 0 var(--ochre-deep), 6px 6px 0 var(--ink);
+  --shadow-comic-marigold: 4px 4px 0 var(--turmeric), 6px 6px 0 var(--ink);
+  --shadow-comic-turquoise: 4px 4px 0 var(--turquoise), 6px 6px 0 var(--ink);
+
+  /* Radii */
+  --radius-panel: 16px 20px 18px 18px / 18px 16px 20px 18px;
+  --radius-card: 13px 16px 14px 15px / 15px 13px 16px 14px;
+  --radius-pill: 9999px;
+}

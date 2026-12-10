@@ -124,12 +124,20 @@ export function HeroSection({ businessInfo }) {
               className="hero-stagger font-display-comic"
               style={{
                 fontSize: 'clamp(2.3rem, 4.4vw, 3.65rem)',
-                lineHeight: 1.22,
+                lineHeight: 1.12,
                 color: 'var(--ink)',
               }}
             >
               Bring Your Local{' '}
-              <span style={{ color: 'var(--coral-deep)', position: 'relative', display: 'inline-block' }}>
+              <span
+                style={{
+                  fontFamily: 'var(--font-accent-shivaraja)',
+                  color: 'var(--coral-deep)',
+                  position: 'relative',
+                  display: 'inline-block',
+                  letterSpacing: '0.02em',
+                }}
+              >
                 Business
                 <svg
                   aria-hidden="true"

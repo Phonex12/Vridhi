@@ -142,6 +142,7 @@ export function ServicesSection({ businessInfo }) {
         return (
           <div
             style={{
+              width: '100%',
               background: 'var(--paper)',
               border: '1.8px solid var(--ink)',
               borderRadius: '12px',
@@ -189,6 +190,7 @@ export function ServicesSection({ businessInfo }) {
           <div
             className="halftone-dots"
             style={{
+              width: '100%',
               display: 'flex',
               alignItems: 'center',
               gap: '1rem',
@@ -227,6 +229,7 @@ export function ServicesSection({ businessInfo }) {
         return (
           <div
             style={{
+              width: '100%',
               background: 'var(--paper)',
               border: '1.8px solid var(--ink)',
               borderRadius: '12px',
@@ -248,6 +251,7 @@ export function ServicesSection({ businessInfo }) {
         return (
           <div
             style={{
+              width: '100%',
               background: 'var(--paper)',
               border: '1.8px solid var(--ink)',
               borderRadius: '12px',
@@ -280,19 +284,54 @@ export function ServicesSection({ businessInfo }) {
 
       case 'website':
       case 'menu':
-      default:
+      default: {
+        const isMenu = svc.interactiveType === 'menu';
         return (
-          <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+          <div
+            style={{
+              width: '100%',
+              background: 'var(--paper)',
+              border: '1.8px solid var(--ink)',
+              borderRadius: '14px',
+              padding: '0.95rem 1.1rem',
+              boxShadow: '3px 3px 0 var(--ink)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '0.85rem',
+            }}
+          >
+            <div style={{ flex: '1 1 200px', display: 'grid', gap: '0.2rem' }}>
+              <span
+                className="font-label-comic"
+                style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 800,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.07em',
+                  color: '#C45740',
+                }}
+              >
+                {isMenu ? 'Organized & Mobile-Ready' : 'Tailored to Your Brand'}
+              </span>
+              <p style={{ fontSize: '0.82rem', color: 'var(--charcoal)', lineHeight: 1.45 }}>
+                {isMenu
+                  ? 'Clear categories, item descriptions, and instant mobile browsing for every visitor.'
+                  : 'Designed around your business story, photos, and offerings—built cleanly for every screen.'}
+              </p>
+            </div>
             <Link
               to="/contact"
               data-comic-interactive="true"
               className="comic-btn-primary"
-              style={{ padding: '0.7rem 1.35rem', fontSize: '0.86rem' }}
+              style={{ padding: '0.62rem 1.2rem', fontSize: '0.84rem', flexShrink: 0 }}
             >
               Enquire for This Service
             </Link>
           </div>
         );
+      }
     }
   };
 
@@ -398,7 +437,7 @@ export function ServicesSection({ businessInfo }) {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+              <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
                 {renderInteractiveRightPanel(activeService)}
               </div>
             </div>

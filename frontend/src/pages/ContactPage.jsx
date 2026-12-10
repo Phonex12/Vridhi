@@ -25,9 +25,19 @@ const REQUIREMENT_FEATURES = [
 
 const PROJECT_STATUSES = ['Starting from scratch', 'Redesigning existing site'];
 
+const ADDITIONAL_SERVICE_OPTIONS = [
+  'Website Redesign / Upgrade',
+  'Custom Feature or Integration',
+  'Logo & Brand Identity',
+  'Domain & Hosting Setup',
+  'WhatsApp Business Setup',
+  'Customer Review & Feedback Setup',
+  'Content & Photo Organization',
+  'Other Custom Requirement',
+];
+
 export function ContactPage({ businessInfo }) {
   const pageRef = useRef(null);
-  const services = businessInfo?.services || [];
   const placeholders = businessInfo?.contactPlaceholders || {};
   const configuredWhatsapp = (import.meta.env.VITE_WHATSAPP_NUMBER || '918010195792').replace(/[^\d]/g, '');
 
@@ -36,7 +46,7 @@ export function ContactPage({ businessInfo }) {
     businessName: '',
     phone: '',
     email: '',
-    serviceRequired: services[0]?.title || 'Custom Business Website',
+    serviceRequired: ADDITIONAL_SERVICE_OPTIONS[0],
     businessCategory: 'Retail Shop',
     selectedFeatures: ['Custom Website', 'Google Search & Maps'],
     projectStatus: 'Starting from scratch',
@@ -136,7 +146,7 @@ export function ContactPage({ businessInfo }) {
       businessName: '',
       phone: '',
       email: '',
-      serviceRequired: services[0]?.title || 'Custom Business Website',
+      serviceRequired: ADDITIONAL_SERVICE_OPTIONS[0],
       businessCategory: 'Retail Shop',
       selectedFeatures: ['Custom Website', 'Google Search & Maps'],
       projectStatus: 'Starting from scratch',
@@ -282,39 +292,6 @@ export function ContactPage({ businessInfo }) {
                     >
                       {placeholders.email || 'vridhibuild@gmail.com'}
                     </a>
-                  </div>
-                </div>
-
-                <div style={{ borderTop: '2px dashed rgba(21, 19, 17, 0.2)', paddingTop: '0.8rem' }}>
-                  <p
-                    className="font-label-comic"
-                    style={{
-                      fontSize: '0.75rem',
-                      fontWeight: 800,
-                      textTransform: 'uppercase',
-                      marginBottom: '0.5rem',
-                    }}
-                  >
-                    Social Media Channels
-                  </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                    {(placeholders.socials || []).map((soc) => (
-                      <span
-                        key={soc.platform}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          padding: '0.34rem 0.65rem',
-                          borderRadius: '10px',
-                          border: '1.6px solid var(--ink)',
-                          background: 'var(--cream)',
-                          fontSize: '0.76rem',
-                          fontWeight: 600,
-                        }}
-                      >
-                        {soc.label}
-                      </span>
-                    ))}
                   </div>
                 </div>
               </div>
@@ -544,7 +521,7 @@ export function ContactPage({ businessInfo }) {
 
                   <div>
                     <label htmlFor="dc-service" className="font-label-comic" style={{ display: 'block', fontSize: '0.78rem', fontWeight: 800, marginBottom: '0.3rem' }}>
-                      Primary Service *
+                      Other / Additional Service Request *
                     </label>
                     <select
                       id="dc-service"
@@ -552,14 +529,11 @@ export function ContactPage({ businessInfo }) {
                       onChange={(e) => updateField('serviceRequired', e.target.value)}
                       style={inputStyle(errors.serviceRequired)}
                     >
-                      {services.map((svc) => (
-                        <option key={svc.id} value={svc.title}>
-                          {svc.title}
+                      {ADDITIONAL_SERVICE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
                         </option>
                       ))}
-                      <option value="Complete Business Website Package">
-                        Complete Business Website Package
-                      </option>
                     </select>
                     {errors.serviceRequired && <p style={errorTextStyle}>{errors.serviceRequired}</p>}
                   </div>

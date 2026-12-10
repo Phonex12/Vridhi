@@ -284,54 +284,17 @@ export function ServicesSection({ businessInfo }) {
 
       case 'website':
       case 'menu':
-      default: {
-        const isMenu = svc.interactiveType === 'menu';
+      default:
         return (
-          <div
-            style={{
-              width: '100%',
-              background: 'var(--paper)',
-              border: '1.8px solid var(--ink)',
-              borderRadius: '14px',
-              padding: '0.95rem 1.1rem',
-              boxShadow: '3px 3px 0 var(--ink)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '0.85rem',
-            }}
+          <Link
+            to="/contact"
+            data-comic-interactive="true"
+            className="comic-btn-primary"
+            style={{ padding: '0.68rem 1.35rem', fontSize: '0.86rem', flexShrink: 0 }}
           >
-            <div style={{ flex: '1 1 200px', display: 'grid', gap: '0.2rem' }}>
-              <span
-                className="font-label-comic"
-                style={{
-                  fontSize: '0.68rem',
-                  fontWeight: 800,
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.07em',
-                  color: '#C45740',
-                }}
-              >
-                {isMenu ? 'Organized & Mobile-Ready' : 'Tailored to Your Brand'}
-              </span>
-              <p style={{ fontSize: '0.82rem', color: 'var(--charcoal)', lineHeight: 1.45 }}>
-                {isMenu
-                  ? 'Clear categories, item descriptions, and instant mobile browsing for every visitor.'
-                  : 'Designed around your business story, photos, and offerings—built cleanly for every screen.'}
-              </p>
-            </div>
-            <Link
-              to="/contact"
-              data-comic-interactive="true"
-              className="comic-btn-primary"
-              style={{ padding: '0.62rem 1.2rem', fontSize: '0.84rem', flexShrink: 0 }}
-            >
-              Enquire for This Service
-            </Link>
-          </div>
+            Enquire for This Service
+          </Link>
         );
-      }
     }
   };
 
@@ -396,53 +359,83 @@ export function ServicesSection({ businessInfo }) {
           })}
         </div>
 
-        {activeService && (
-          <div
-            ref={stageRef}
-            className="comic-panel"
-            style={{
-              padding: '1.35rem',
-              background: activeTheme.bg,
-              boxShadow: activeTheme.shadow,
-              transition: 'background-color 0.35s ease, box-shadow 0.35s ease',
-            }}
-          >
-            <div className="grid-2" style={{ gap: '1.85rem' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-                <h3 className="font-display-comic" style={{ fontSize: 'clamp(1.45rem, 2.4vw, 1.9rem)', lineHeight: 1.15 }}>
-                  {activeService.title}
-                </h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--charcoal)', lineHeight: 1.55 }}>
-                  {activeService.summary}
-                </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', paddingTop: '0.15rem' }}>
-                  {activeService.features.map((feat) => (
-                    <span
-                      key={feat}
-                      className="font-label-comic"
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        fontSize: '0.74rem',
-                        fontWeight: 700,
-                        background: 'rgba(255, 253, 247, 0.85)',
-                        padding: '0.25rem 0.62rem',
-                        borderRadius: '9999px',
-                        border: '1.5px solid var(--ink)',
-                      }}
-                    >
-                      {feat}
-                    </span>
-                  ))}
+        {activeService && (() => {
+          const isSimpleCta =
+            activeService.interactiveType === 'website' || activeService.interactiveType === 'menu';
+          return (
+            <div
+              ref={stageRef}
+              className="comic-panel"
+              style={{
+                padding: '1.35rem',
+                background: activeTheme.bg,
+                boxShadow: activeTheme.shadow,
+                transition: 'background-color 0.35s ease, box-shadow 0.35s ease',
+              }}
+            >
+              <div
+                className={isSimpleCta ? '' : 'grid-2'}
+                style={
+                  isSimpleCta
+                    ? {
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'flex-end',
+                        justifyContent: 'space-between',
+                        gap: '1.25rem',
+                      }
+                    : { gap: '1.85rem' }
+                }
+              >
+                <div
+                  style={{
+                    flex: isSimpleCta ? '1 1 460px' : undefined,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.55rem',
+                  }}
+                >
+                  <h3 className="font-display-comic" style={{ fontSize: 'clamp(1.45rem, 2.4vw, 1.9rem)', lineHeight: 1.15 }}>
+                    {activeService.title}
+                  </h3>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--charcoal)', lineHeight: 1.55 }}>
+                    {activeService.summary}
+                  </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', paddingTop: '0.15rem' }}>
+                    {activeService.features.map((feat) => (
+                      <span
+                        key={feat}
+                        className="font-label-comic"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          fontSize: '0.74rem',
+                          fontWeight: 700,
+                          background: 'rgba(255, 253, 247, 0.85)',
+                          padding: '0.25rem 0.62rem',
+                          borderRadius: '9999px',
+                          border: '1.5px solid var(--ink)',
+                        }}
+                      >
+                        {feat}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div
+                  style={
+                    isSimpleCta
+                      ? { marginLeft: 'auto', display: 'flex', alignItems: 'flex-end' }
+                      : { display: 'flex', alignItems: 'center', width: '100%' }
+                  }
+                >
+                  {renderInteractiveRightPanel(activeService)}
                 </div>
               </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
-                {renderInteractiveRightPanel(activeService)}
-              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
       </div>
     </section>
   );
